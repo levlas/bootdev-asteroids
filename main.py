@@ -1,5 +1,6 @@
 import pygame
 import constants
+from player import Player
 
 def main():
     pygame.init()
@@ -10,6 +11,8 @@ def main():
 
     screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
 
+    player = Player(constants.SCREEN_WIDTH // 2, constants.SCREEN_HEIGHT // 2)
+
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -17,6 +20,7 @@ def main():
                 return
 
         screen.fill("black")
+        player.draw(screen)
 
         pygame.display.flip()
         dt = fpsClock.tick(60) / 1000
