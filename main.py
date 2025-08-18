@@ -6,6 +6,9 @@ def main():
     pygame.init()
     pygame.display.set_caption("Asteroids")
 
+    fpsClock = pygame.time.Clock()
+    dt = 0
+
     screen = pygame.display.set_mode((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
 
     while True:
@@ -17,6 +20,7 @@ def main():
         screen.fill("black")
 
         pygame.display.flip()
+        dt = fpsClock.tick(60) / 1000
 
 
 if __name__ == "__main__":
